@@ -245,7 +245,7 @@ async function getServiceCatalog(forceRefresh) {
 // Supplément (en centimes) ajouté au prix de base selon le gabarit détecté du véhicule.
 // Depuis la grille tarifaire par gabarit (citadine/berline/suv/van), le prix
 // de chaque combinaison est déjà correct dans SERVICES — plus besoin de
-// supplément pour ces 4 gabarits. Seul "sportive" (véhicules d'exception,
+// supplément pour ces 4 gabarits. Seuls "sportive" et "collection" (véhicules d'exception, voitures de collection,
 // non concernés par la nouvelle grille) continue de se calculer sur la base
 // citadine + ce supplément, inchangé.
 const GABARIT_SUPP_CENTS = {
@@ -253,7 +253,8 @@ const GABARIT_SUPP_CENTS = {
   berline:  0,
   suv:      0,
   van:      0,
-  sportive: 6000
+  sportive: 6000,
+  collection: 6000   // voitures de collection (30/11/2026) : même règle que « sportive », à garder égal à js/reyce-booking-wizard.js
 };
 
 // Options nettoyage (poils, taches, ozone, cuir, phares, hydro) : catalogue
