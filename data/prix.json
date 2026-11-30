@@ -10,12 +10,19 @@
   },
   "mentions": {
     "bloc_avant": "à partir de, peut monter nettement plus selon le véhicule et le film",
-    "ppf_complet": "à partir de, pour les petits véhicules ; peut monter nettement plus selon le véhicule et le film",
+    "ppf_complet": "à partir de, pour les citadines, les Tesla et les BYD ; berlines et SUV dès 4 990 € ; voitures de sport de 4 990 € à 5 990 € selon la complexité ; peut monter selon le véhicule et le film",
     "tesla_brillant": "à partir de ; Tesla Model 3 et Model Y, PPF complet brillant, film STEK. Doit rester identique à l'annonce Google « PPF Tesla brillant dès 3 990 € ».",
     "tesla_mat": "à partir de ; Tesla Model 3 et Model Y, PPF complet mat, film STEK."
   },
   "portee": {
     "tesla_brillant": "ppf-tesla.html",
     "tesla_mat": "ppf-tesla.html"
+  },
+  "grille_ppf_complet": {
+    "_note": "Prix TTC « à partir de », selon la complexité du véhicule. Validé par REYCE le 30/11/2026. Tesla et BYD sont au prix des citadines (véhicules simples à protéger). Ces montants ne sont pas gérés par --set : les modifier aussi à la main dans les pages.",
+    "citadines_tesla_byd": 3990,
+    "berlines_suv": 4990,
+    "sportives_min": 4990,
+    "sportives_max": 5990
   }
 }
