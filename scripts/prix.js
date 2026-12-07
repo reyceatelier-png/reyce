@@ -20,6 +20,9 @@ const ROOT = path.join(__dirname, '..');
 const FICHIER = path.join(ROOT, 'data', 'prix.json');
 const cfg = JSON.parse(fs.readFileSync(FICHIER, 'utf8'));
 const prix = cfg.prix;
+// Le PPF complet suit une grille (citadines/Tesla/BYD, berlines et SUV, sportives) :
+// chacun de ses montants est un prix valable après « PPF complet » ou « véhicule complet ».
+const GRILLE_COMPLET = [prix.ppf_complet, ...Object.values(cfg.grille_ppf_complet || {}).filter(Number.isFinite)];
 
 // Une même somme s'écrit de plusieurs façons dans le HTML.
 const SEP = '(?:[ \\u00a0\\u202f]|&nbsp;|&thinsp;)?';
@@ -106,7 +109,8 @@ function check() {
       while ((m = re.exec(t))) {
         const v = valeur(m[1]);
         compte[cle] = (compte[cle] || 0) + 1;
-        if (v !== prix[cle]) { problemes++; console.log(`✗ ${path.basename(f)} : « ${cle} » affiche ${v} au lieu de ${prix[cle]}`); }
+        const permis = cle === 'ppf_complet' ? GRILLE_COMPLET : [prix[cle]];
+        if (!permis.includes(v)) { problemes++; console.log(`✗ ${path.basename(f)} : « ${cle} » affiche ${v} au lieu de ${permis.join(' ou ')}`); }
       }
     }
     for (const m of t.matchAll(/data-prix="(\w+)"[^>]*>\s*(?:<span[^>]*>[^<]*<\/span>)?\s*([\d&;a-z\s]+?)\s*(?:€|&euro;)/gi)) {

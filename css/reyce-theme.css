@@ -301,3 +301,8 @@ main:not(.gx) .rail:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media (max-width:340px){.bf-pill{font-size:.66rem;line-height:1.28;margin-bottom:10px;padding:5px 8px 5px 5px}.bf-pill b{font-size:.5rem;padding:4px 6px;letter-spacing:.12em}}
 /* Articles de conseil : sur tablette et téléphone, le titre passe avant la photo (classe has-car--texte) */
 @media (max-width:1024px){.phero.has-car.has-car--texte .hero-car{order:0}}
+
+/* Liens dans les réponses des questions fréquentes : soulignés pour qu'on les repère
+   (avant, ils avaient la couleur du texte et ne se distinguaient pas). */
+.faq details p a:not(.btn){color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.55)}
+.faq details p a:not(.btn):hover,.faq details p a:not(.btn):focus-visible{text-decoration-color:#fff}
