@@ -34,7 +34,10 @@ function fichierDe(loc) {
 }
 
 const aujourdhui = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }); // AAAA-MM-JJ
-const enCours = new Set(git(['status', '--porcelain', '--', '*.html']).split('\n').filter(Boolean).map(l => l.slice(3)));
+// Pages modifiées pas encore enregistrées. Sortie lue telle quelle (sans trim) : le trim enlevait
+// l'espace du début de la 1re ligne (« M fichier ») et faisait perdre la 1re lettre de son nom.
+const enCours = new Set(execFileSync('git', ['status', '--porcelain', '-z', '--', '*.html'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\0').filter(Boolean).map(l => l.slice(3)));
 
 function dateDe(fichier) {
   if (enCours.has(fichier)) return aujourdhui;
