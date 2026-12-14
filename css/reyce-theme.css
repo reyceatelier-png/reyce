@@ -318,8 +318,8 @@ main:not(.gx) .rail:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media (min-width:901px){.gx-real.gx-real--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1200px){.gx-real.gx-real--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Mots clés d'une prestation (céramique, PPF…) mis en avant : blanc et gras dans un texte gris.
-   Dans un grand titre, les mots de liaison passent en gris clair (le même gris que les titres de l'accueil). */
-.kw{color:#fff;font-weight:650}
-h1 .kw{font-weight:inherit}
-.phero h1 .h-soft{color:rgba(255,255,255,.46);font-weight:500}
+/* Mots clés d'une prestation (céramique, PPF…) mis en avant : en bleu REYCE et en gras.
+   Dans un grand titre, les autres mots passent en écriture fine pour bien marquer la différence (choix du 14/12). */
+.kw{color:#2E7FF7;font-weight:700}
+h1 .kw{font-weight:800}
+.phero h1 .h-soft{font-weight:300}
