@@ -306,3 +306,20 @@ main:not(.gx) .rail:focus-visible{outline:2px solid #fff;outline-offset:4px}
    (avant, ils avaient la couleur du texte et ne se distinguaient pas). */
 .faq details p a:not(.btn){color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.55)}
 .faq details p a:not(.btn):hover,.faq details p a:not(.btn):focus-visible{text-decoration-color:#fff}
+
+/* Galerie de 6 photos des pages réalisations : 3 colonnes (6 sur très grand écran, 2 sur tablette, 1 sur téléphone). */
+.gal6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (min-width:1500px){.gal6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:900px){.gal6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gal6{grid-template-columns:minmax(0,1fr)}}
+
+/* Réalisations de la page PPF avec 4 cartes : 2 × 2 sur écran moyen, 4 côte à côte sur grand écran
+   (sous 900 px, la rangée défile déjà de gauche à droite). */
+@media (min-width:901px){.gx-real.gx-real--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.gx-real.gx-real--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Mots clés d'une prestation (céramique, PPF…) mis en avant : blanc et gras dans un texte gris.
+   Dans un grand titre, les mots de liaison passent en gris clair (le même gris que les titres de l'accueil). */
+.kw{color:#fff;font-weight:650}
+h1 .kw{font-weight:inherit}
+.phero h1 .h-soft{color:rgba(255,255,255,.46);font-weight:500}
